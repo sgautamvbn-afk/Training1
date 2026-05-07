@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Most Valuable Person in Your Classroom</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d1117;
+    --paper: #f5f0e8;
+    --deep: #1a2332;
+    --ocean: #1e4d6b;
+    --wake: #2e8b9a;
+    --horizon: #c8a96e;
+    --signal: #e05a2b;
+    --mist: #8a9bb0;
+    --foam: #eef4f7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--signal);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: multiply;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--ocean);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--ocean), var(--wake), var(--horizon));
+    z-index: 1000;
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 1.2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(30,77,107,0.1);
+    margin-top: 3px;
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--ocean);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mist);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--signal); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--deep);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(46,139,154,0.15) 0%, transparent 70%);
+    top: 10%; left: -10%;
+    animation: breathe 6s ease-in-out infinite;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 70%);
+    animation: breathe 8s ease-in-out infinite reverse;
+  }
+
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--wake);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 4vw, 4.2rem);
+    line-height: 1.1;
+    color: var(--paper);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-title em {
+    color: var(--horizon);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--mist);
+    max-width: 420px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-meta {
+    margin-top: 3rem;
+    display: flex;
+    gap: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  .meta-item {
+    border-left: 2px solid var(--wake);
+    padding-left: 1rem;
+  }
+
+  .meta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+
+  .meta-value {
+    font-size: 0.85rem;
+    color: var(--paper);
+    margin-top: 0.3rem;
+  }
+
+  .hero-right {
+    background: var(--ocean);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ANIMATED COMPASS */
+  .compass-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+    animation: fadeIn 1.2s 1s forwards;
+  }
+
+  .compass-ring {
+    width: 300px; height: 300px;
+    border: 2px solid rgba(200,169,110,0.3);
+    border-radius: 50%;
+    position: absolute;
+    animation: rotateRing 40s linear infinite;
+  }
+
+  .compass-ring-2 {
+    width: 240px; height: 240px;
+    border: 1px solid rgba(200,169,110,0.15);
+    border-radius: 50%;
+    position: absolute;
+    top: 30px; left: 30px;
+    animation: rotateRing 25s linear infinite reverse;
+  }
+
+  .compass-marks {
+    position: absolute;
+    width: 100%; height: 100%;
+  }
+
+  .compass-mark {
+    position: absolute;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--horizon);
+    letter-spacing: 0.1em;
+  }
+
+  .compass-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .compass-needle {
+    width: 3px;
+    height: 80px;
+    background: linear-gradient(to bottom, var(--signal), transparent);
+    margin: 0 auto;
+    transform-origin: bottom center;
+    animation: needleWaver 4s ease-in-out infinite;
+    border-radius: 2px 2px 0 0;
+  }
+
+  @keyframes needleWaver {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+  }
+
+  .compass-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(200,169,110,0.6);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 1rem;
+  }
+
+  @keyframes rotateRing {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* WAVE DIVIDER */
+  .wave-divider {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+  }
+
+  /* SECTION BASE */
+  section {
+    padding: 6rem 0;
+    position: relative;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+
+  /* SECTION LABELS */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--wake);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--wake);
+  }
+
+  /* OPENING SCENE */
+  .scene-section {
+    background: var(--deep);
+    color: var(--paper);
+    padding: 7rem 0;
+  }
+
+  .scene-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    line-height: 1.75;
+    color: rgba(245,240,232,0.85);
+    max-width: 760px;
+  }
+
+  .scene-highlight {
+    color: var(--horizon);
+    font-style: italic;
+  }
+
+  .scene-interrupt {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--wake);
+    letter-spacing: 0.15em;
+    margin: 2.5rem 0;
+    padding: 1.5rem 2rem;
+    border-left: 3px solid var(--wake);
+    background: rgba(46,139,154,0.08);
+  }
+
+  /* REVEAL ANIMATION */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* POLL / INTERACTIVE QUESTION */
+  .question-block {
+    background: white;
+    border-radius: 16px;
+    padding: 3rem;
+    margin: 3rem 0;
+    box-shadow: 0 4px 40px rgba(30,77,107,0.08);
+    border: 1px solid rgba(30,77,107,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .question-block::before {
+    content: '?';
+    position: absolute;
+    right: -20px;
+    top: -40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 15rem;
+    color: rgba(30,77,107,0.04);
+    font-weight: 900;
+  }
+
+  .question-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--signal);
+    margin-bottom: 1rem;
+  }
+
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--deep);
+    margin-bottom: 2rem;
+    line-height: 1.4;
+  }
+
+  .poll-options {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .poll-option {
+    position: relative;
+    padding: 1rem 1.5rem;
+    border: 1.5px solid rgba(30,77,107,0.15);
+    border-radius: 10px;
+    cursor: none;
+    transition: all 0.3s ease;
+    background: transparent;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    overflow: hidden;
+  }
+
+  .poll-option:hover {
+    border-color: var(--ocean);
+    background: rgba(30,77,107,0.04);
+    transform: translateX(6px);
+  }
+
+  .poll-option.selected {
+    border-color: var(--ocean);
+    background: rgba(30,77,107,0.06);
+  }
+
+  .poll-option .fill-bar {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    background: linear-gradient(90deg, rgba(30,77,107,0.12), rgba(46,139,154,0.08));
+    width: 0%;
+    transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 10px;
+  }
+
+  .poll-option .option-label {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .poll-option .percentage {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ocean);
+    opacity: 0;
+    transition: opacity 0.5s 0.8s;
+  }
+
+  .poll-option.revealed .percentage { opacity: 1; }
+  .poll-voted .poll-option { cursor: none; }
+
+  .poll-insight {
+    margin-top: 1.5rem;
+    padding: 1.2rem 1.5rem;
+    background: rgba(200,169,110,0.12);
+    border-radius: 8px;
+    border-left: 3px solid var(--horizon);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--deep);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.6s ease;
+    display: none;
+  }
+
+  .poll-insight.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* STAT COUNTERS */
+  .stats-section {
+    background: var(--deep);
+    padding: 6rem 0;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.03);
+    padding: 3rem;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: background 0.3s;
+  }
+
+  .stat-card:hover {
+    background: rgba(255,255,255,0.06);
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 900;
+    color: var(--horizon);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-suffix {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.5rem;
+    color: var(--wake);
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--mist);
+    line-height: 1.5;
+    margin-top: 0.8rem;
+    max-width: 200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* MAIN CONTENT */
+  .content-section {
+    padding: 7rem 0;
+  }
+
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .content-sidebar {
+    position: sticky;
+    top: 8rem;
+  }
+
+  .sidebar-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    font-weight: 900;
+    color: rgba(30,77,107,0.08);
+    line-height: 1;
+    margin-bottom: -1.5rem;
+  }
+
+  .sidebar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--deep);
+    line-height: 1.3;
+  }
+
+  .sidebar-accent {
+    width: 40px;
+    height: 3px;
+    background: var(--signal);
+    margin-top: 1.5rem;
+  }
+
+  .body-text {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: #2a3545;
+  }
+
+  .body-text p { margin-bottom: 1.8rem; }
+
+  .pull-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--ocean);
+    border-top: 2px solid var(--ocean);
+    border-bottom: 1px solid rgba(30,77,107,0.2);
+    padding: 2rem 0;
+    margin: 2.5rem 0;
+    line-height: 1.5;
+  }
+
+  /* HALF LIFE VISUALISATION */
+  .halflife-viz {
+    background: var(--foam);
+    border-radius: 16px;
+    padding: 3rem;
+    margin: 2.5rem 0;
+  }
+
+  .halflife-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--wake);
+    margin-bottom: 2rem;
+  }
+
+  .halflife-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .halflife-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .halflife-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--mist);
+    width: 70px;
+    flex-shrink: 0;
+    text-align: right;
+  }
+
+  .halflife-track {
+    flex: 1;
+    height: 28px;
+    background: rgba(30,77,107,0.06);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .halflife-fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding-left: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: white;
+    width: 0%;
+    transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .fill-100 { background: linear-gradient(90deg, var(--ocean), var(--wake)); }
+  .fill-70 { background: linear-gradient(90deg, #2e7a5a, #4aaa80); }
+  .fill-30 { background: linear-gradient(90deg, var(--horizon), #d4a24a); }
+  .fill-10 { background: linear-gradient(90deg, var(--signal), #e8834a); }
+  .fill-5 { background: linear-gradient(90deg, #cc3333, #e05a5a); }
+
+  /* THE ROOM SECTION */
+  .room-section {
+    background: var(--ocean);
+    color: white;
+    padding: 7rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .room-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(46,139,154,0.3) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(200,169,110,0.1) 0%, transparent 50%);
+  }
+
+  .seats-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.2rem;
+    margin: 3rem 0;
+    position: relative;
+  }
+
+  .seat {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 0.5rem;
+    cursor: none;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .seat:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-4px);
+    border-color: var(--horizon);
+  }
+
+  .seat-rank {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--horizon);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .seat-icon { font-size: 1.5rem; }
+
+  .seat-years {
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.5);
+    margin-top: 0.3rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .seat-tooltip {
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--deep);
+    color: var(--paper);
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    width: 180px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 10;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .seat-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--deep);
+  }
+
+  .seat:hover .seat-tooltip { opacity: 1; }
+
+  .total-years {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--horizon);
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  .total-label {
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-top: 0.5rem;
+  }
+
+  /* BRIDGES SECTION */
+  .bridges-section {
+    padding: 7rem 0;
+    background: var(--paper);
+  }
+
+  .bridges-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    margin-top: 4rem;
+    background: rgba(30,77,107,0.08);
+  }
+
+  .bridge-card {
+    background: var(--paper);
+    padding: 3rem 2.5rem;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bridge-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--ocean), var(--wake));
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+    transform-origin: left;
+  }
+
+  .bridge-card:hover::before { transform: scaleX(1); }
+
+  .bridge-card:hover {
+    background: white;
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(30,77,107,0.1);
+  }
+
+  .bridge-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(30,77,107,0.08);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .bridge-icon {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .bridge-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--deep);
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  .bridge-desc {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--mist);
+  }
+
+  /* REFLECTION ACCORDION */
+  .reflection-section {
+    background: var(--deep);
+    padding: 7rem 0;
+  }
+
+  .reflection-section .section-label { color: var(--wake); }
+  .reflection-section .section-label::before { background: var(--wake); }
+
+  .accordion-item {
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .accordion-header {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 2rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: none;
+    text-align: left;
+  }
+
+  .accordion-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--paper);
+    flex: 1;
+    padding-right: 2rem;
+    line-height: 1.4;
+  }
+
+  .accordion-toggle {
+    width: 40px; height: 40px;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--horizon);
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .accordion-item.open .accordion-toggle {
+    transform: rotate(45deg);
+    border-color: var(--horizon);
+    background: rgba(200,169,110,0.1);
+  }
+
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .accordion-item.open .accordion-body {
+    max-height: 500px;
+  }
+
+  .accordion-content {
+    padding-bottom: 2rem;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--mist);
+    max-width: 700px;
+  }
+
+  /* CLOSING */
+  .closing-section {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .closing-section::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(30,77,107,0.06) 0%, transparent 70%);
+  }
+
+  .closing-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.3;
+    color: var(--deep);
+    max-width: 800px;
+  }
+
+  .closing-accent {
+    color: var(--signal);
+  }
+
+  .author-card {
+    margin-top: 4rem;
+    padding: 2rem;
+    background: var(--foam);
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    border: 1px solid rgba(30,77,107,0.1);
+  }
+
+  .author-avatar {
+    width: 56px; height: 56px;
+    background: var(--ocean);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--deep);
+  }
+
+  .author-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--mist);
+    margin-top: 0.3rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: rgba(245,240,232,0.3);
+    text-transform: uppercase;
+  }
+
+  .footer-note {
+    font-size: 0.78rem;
+    color: rgba(245,240,232,0.2);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s 2s forwards;
+  }
+
+  .scroll-hint span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--wake), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Professional Dev · Maritime</div>
+  <ul class="nav-links">
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#halflife">72-Hour Rule</a></li>
+    <li><a href="#room">The Room</a></li>
+    <li><a href="#bridges">Solutions</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Professional Maritime Training · Continuous Development</div>
+    <h1 class="hero-title">The Most Valuable Person in Your Classroom Is <em>Not</em> the Instructor</h1>
+    <p class="hero-sub">Why professional maritime training has been solving the wrong problem — and what genuine continuous development actually looks like.</p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <div class="meta-label">Reading Time</div>
+        <div class="meta-value">8 minutes</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Audience</div>
+        <div class="meta-value">Masters & Officers</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Category</div>
+        <div class="meta-value">Development</div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="compass-container">
+      <div class="compass-ring"></div>
+      <div class="compass-ring-2"></div>
+      <div class="compass-center">
+        <div class="compass-needle"></div>
+        <div class="compass-text">True North</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPENING SCENE -->
+<section class="scene-section" id="problem">
+  <div class="container">
+    <div class="section-label" style="color: var(--wake)">
+      <span style="background: var(--wake)"></span>
+      The Moment It Happens
+    </div>
+    <p class="scene-text reveal">
+      There is a quiet moment that occurs in almost every professional maritime training programme. 
+      Somewhere around the second morning — usually during a case study discussion — 
+      <span class="scene-highlight">an officer who has said very little until now offers a single observation.</span>
+    </p>
+    <div class="scene-interrupt reveal">
+      ⚓ &nbsp; Perhaps about cargo behaviour in a specific sea state. Perhaps about an ECDIS failure mode the manufacturer never anticipated. Perhaps about a near-miss that was never formally reported — but changed everything about how he approaches a specific manoeuvre.
+    </div>
+    <p class="scene-text reveal">
+      The room goes still. Every other officer recognises what they are hearing. 
+      Not a textbook. Not a regulation. 
+      <span class="scene-highlight">A piece of hard-won operational intelligence that cannot be found anywhere in the syllabus.</span>
+    </p>
+    <br><br>
+    <p class="scene-text reveal">
+      The instructor has a choice: move on — because the schedule is tight — or stop, and let the room work.
+      <br><br>
+      That choice, made dozens of times in every professional training programme, is the difference between 
+      <span class="scene-highlight">a course that issues a certificate and a course that actually develops a professional.</span>
+    </p>
+  </div>
+</section>
+
+<!-- POLL 1 -->
+<section style="padding: 5rem 0; background: var(--paper)">
+  <div class="container">
+    <div class="question-block reveal">
+      <div class="question-label">— Reflect Before You Read On —</div>
+      <div class="question-text">When you last attended a professional training programme, why were you there?</div>
+      <div class="poll-options" id="poll1">
+        <button class="poll-option" onclick="vote('poll1', 0, [58, 22, 12, 8], 'Most professional maritime training is attendance-driven, not development-driven. If you chose certificate renewal — you\'re in the majority, and that\'s exactly the problem this article addresses.')">
+          <div class="fill-bar"></div>
+          <div class="option-label"><span>My certificate was expiring / company requirement</span><span class="percentage"></span></div>
+        </button>
+        <button class="poll-option" onclick="vote('poll1', 1, [58, 22, 12, 8], 'A specific gap — excellent. You\'re the officer professional training is actually designed for. Most aren\'t sent for this reason.')">
+          <div class="fill-bar"></div>
+          <div class="option-label"><span>I had a specific competency gap to address</span><span class="percentage"></span></div>
+        </button>
+        <button class="poll-option" onclick="vote('poll1', 2, [58, 22, 12, 8], 'Company-mandated without a clear reason — this is the second most common answer. Training without a stated purpose produces development without direction.')">
+          <div class="fill-bar"></div>
+          <div class="option-label"><span>Company sent me — no specific reason given</span><span class="percentage"></span></div>
+        </button>
+        <button class="poll-option" onclick="vote('poll1', 3, [58, 22, 12, 8], 'Self-directed. The rarest and most professionally mature reason. Officers who choose their own development are the ones who carry it back to sea.')">
+          <div class="fill-bar"></div>
+          <div class="option-label"><span>I actively sought this training myself</span><span class="percentage"></span></div>
+        </button>
+      </div>
+      <div class="poll-insight" id="poll1-insight"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section" id="halflife">
+  <div class="container">
+    <div class="section-label" style="color: var(--wake)">The Uncomfortable Numbers</div>
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <div class="stat-number" data-target="72"><span class="count">0</span><span class="stat-suffix">h</span></div>
+        <div class="stat-label">The window after training when knowledge retention begins its steepest decline</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number" data-target="30"><span class="count">0</span><span class="stat-suffix">%</span></div>
+        <div class="stat-label">Retention of newly acquired procedural knowledge within one week — without active reinforcement</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number" data-target="75"><span class="count">0</span><span class="stat-suffix">%</span></div>
+        <div class="stat-label">Proportion of serious maritime casualties where human error was a contributing factor (EMSA 2020–2024)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HALF LIFE VISUALISATION -->
+<section style="padding: 6rem 0; background: var(--paper)">
+  <div class="container">
+    <div class="section-label">The Forgetting Curve at Sea</div>
+    <h2 class="reveal" style="font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--deep); margin-bottom: 1rem; max-width: 600px; line-height: 1.3;">The 72-Hour Half-Life of Professional Training</h2>
+    <p class="reveal" style="color: var(--mist); max-width: 600px; margin-bottom: 3rem; line-height: 1.7;">Knowledge acquired in professional training begins degrading the moment the officer re-enters operational life. The conditions of training — calm, single-focus, peer-rich — are almost precisely opposite to a ship at sea at 0300 in deteriorating weather.</p>
+    
+    <div class="halflife-viz reveal" id="halfLifeViz">
+      <div class="halflife-title">⟶ Knowledge Retention After Training Ends</div>
+      <div class="halflife-bars">
+        <div class="halflife-row">
+          <div class="halflife-time">End of course</div>
+          <div class="halflife-track"><div class="halflife-fill fill-100" data-width="97">97%</div></div>
+        </div>
+        <div class="halflife-row">
+          <div class="halflife-time">24 hours</div>
+          <div class="halflife-track"><div class="halflife-fill fill-70" data-width="70">70%</div></div>
+        </div>
+        <div class="halflife-row">
+          <div class="halflife-time">72 hours</div>
+          <div class="halflife-track"><div class="halflife-fill fill-30" data-width="30">30%</div></div>
+        </div>
+        <div class="halflife-row">
+          <div class="halflife-time">1 week</div>
+          <div class="halflife-track"><div class="halflife-fill fill-10" data-width="10">10%</div></div>
+        </div>
+        <div class="halflife-row">
+          <div class="halflife-time">1 month</div>
+          <div class="halflife-track"><div class="halflife-fill fill-5" data-width="5">&lt;5%</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="question-block reveal" style="margin-top: 3rem;">
+      <div class="question-label">— A Direct Question —</div>
+      <div class="question-text">When you last completed a professional course, what happened within the first week back on board?</div>
+      <div class="poll-options" id="poll2">
+        <button class="poll-option" onclick="vote('poll2', 0, [12, 31, 44, 13], 'Only 12% of officers in similar studies reported systematic application within 72 hours. You are in the high-performing minority.')">
+          <div class="fill-bar"></div>
+          <div class="option-label"><span>I applied at least 3 specific things I learned within 72 hours</span><span class="percentage"></span></div>
+        </button>
+        <button class="poll-option" onclick="vote('poll2', 1, [12, 31, 44, 13], 'Partial application — the most common honest answer. Something transferred, but operational pressure absorbed the rest.')">
+          <div class="fill-bar"></div>
+          <div class="option-label"><span>I used some of it, but the watch schedule absorbed everything else</span><span class="percentage"></span></div>
+        </button>
+        <button class="poll-option" onclick="vote('poll2', 2, [12, 31, 44, 13], 'This is the most common outcome — and it\'s not your fault. Nothing was built to receive what you learned ashore. That\'s the gap this article is about.')">
+          <div class="fill-bar"></div>
+          <div class="option-label"><span>Operations took over — I barely thought about the course again</span><span class="percentage"></span></div>
+        </button>
+        <button class="poll-option" onclick="vote('poll2', 3, [12, 31, 44, 13], 'Intentional re-entry planning is rare and extremely effective. If you did this, your training investment was 3x more valuable than your peers\'.')">
+          <div class="fill-bar"></div>
+          <div class="option-label"><span>I had a specific plan for application before I rejoined</span><span class="percentage"></span></div>
+        </button>
+      </div>
+      <div class="poll-insight" id="poll2-insight"></div>
+    </div>
+  </div>
+</section>
+
+<!-- THE ROOM -->
+<section class="room-section" id="room">
+  <div class="container" style="position: relative;">
+    <div class="section-label">The Untapped Resource</div>
+    <h2 class="reveal" style="font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--paper); max-width: 700px; line-height: 1.3; margin-bottom: 1.5rem;">What the Room Already Knows</h2>
+    <p class="reveal" style="color: rgba(255,255,255,0.6); max-width: 600px; line-height: 1.7; margin-bottom: 0.5rem;">Hover over each officer to see what operational intelligence they carry that no syllabus contains.</p>
+    <p class="reveal" style="font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.15em; color: var(--horizon); margin-bottom: 2rem;">← HOVER TO REVEAL THEIR KNOWLEDGE →</p>
+    
+    <div class="seats-grid reveal">
+      <div class="seat">
+        <div class="seat-rank">Master</div>
+        <div class="seat-icon">⚓</div>
+        <div class="seat-years">24 yrs</div>
+        <div class="seat-tooltip">Handled 3 engine failures in the Singapore Strait — none went in the textbook. Knows exactly which ECDIS alarm mode causes false alerts in shallow water.</div>
+      </div>
+      <div class="seat">
+        <div class="seat-rank">C/O</div>
+        <div class="seat-icon">📋</div>
+        <div class="seat-years">16 yrs</div>
+        <div class="seat-tooltip">Survived two cargo contamination incidents. Built a pre-loading checklist that his company hasn't officially adopted — but every vessel he's served on has used it.</div>
+      </div>
+      <div class="seat">
+        <div class="seat-rank">2/O</div>
+        <div class="seat-icon">🗺</div>
+        <div class="seat-years">9 yrs</div>
+        <div class="seat-tooltip">Managed ECDIS system failure in the Dover Strait at night in 2023. Knows the recovery procedure faster than any shore instructor — because he lived it.</div>
+      </div>
+      <div class="seat">
+        <div class="seat-rank">C/O</div>
+        <div class="seat-icon">⚡</div>
+        <div class="seat-years">13 yrs</div>
+        <div class="seat-tooltip">12 years on tankers. Has been through 3 SIRE inspections that found issues the vetting team missed. Knows exactly what inspectors look for that isn't on the official checklist.</div>
+      </div>
+      <div class="seat">
+        <div class="seat-rank">Master</div>
+        <div class="seat-icon">🌊</div>
+        <div class="seat-years">29 yrs</div>
+        <div class="seat-tooltip">Completed 47 ship-to-ship transfers. His mental model of STS operations was built through experience that no simulator has ever replicated.</div>
+      </div>
+      <div class="seat">
+        <div class="seat-rank">2/O</div>
+        <div class="seat-icon">📡</div>
+        <div class="seat-years">7 yrs</div>
+        <div class="seat-tooltip">Dealt with GPS spoofing incident in the Gulf. First officer in his company to formally document the GNSS anomaly response procedure — now used fleet-wide.</div>
+      </div>
+      <div class="seat">
+        <div class="seat-rank">3/O</div>
+        <div class="seat-icon">🔭</div>
+        <div class="seat-years">5 yrs</div>
+        <div class="seat-tooltip">Young but sharp. Identified a systematic error in the company's passage plan template — saved considerable fuel on a subsequent voyage. Nobody knows his name yet.</div>
+      </div>
+      <div class="seat">
+        <div class="seat-rank">C/O</div>
+        <div class="seat-icon">🛢</div>
+        <div class="seat-years">18 yrs</div>
+        <div class="seat-tooltip">Has managed cargo disputes in three jurisdictions. Understands B/L clausing in ways that saved his owner millions — knowledge that no STCW course covers.</div>
+      </div>
+      <div class="seat">
+        <div class="seat-rank">Master</div>
+        <div class="seat-icon">🌐</div>
+        <div class="seat-years">21 yrs</div>
+        <div class="seat-tooltip">LNG specialist. Managed a boil-off rate anomaly that shouldn't have been possible according to the vessel's documentation. His incident report is the only written record anywhere.</div>
+      </div>
+      <div class="seat">
+        <div class="seat-rank">2/O</div>
+        <div class="seat-icon">🧭</div>
+        <div class="seat-years">11 yrs</div>
+        <div class="seat-tooltip">Four years on ice-class vessels. His knowledge of propulsion management in pack ice is irreplaceable — and held entirely in his personal memory.</div>
+      </div>
+      <div class="seat">
+        <div class="seat-rank">C/O</div>
+        <div class="seat-icon">📦</div>
+        <div class="seat-years">14 yrs</div>
+        <div class="seat-tooltip">Bulk carrier specialist. Knows which cargo types shift in what sea states under what loading conditions. This knowledge protects lives. It is not written anywhere.</div>
+      </div>
+      <div class="seat">
+        <div class="seat-rank">YOU</div>
+        <div class="seat-icon">✦</div>
+        <div class="seat-years">? yrs</div>
+        <div class="seat-tooltip">What do you know that no one in this room knows? What has your sea time taught you that no syllabus contains? This is the question the best professional training asks.</div>
+      </div>
+    </div>
+
+    <div class="total-years reveal" id="totalYears">0</div>
+    <div class="total-label reveal">combined years of sea experience in a single classroom — most courses never formally tap it</div>
+  </div>
+</section>
+
+<!-- PULL QUOTE + CONTENT -->
+<section class="content-section">
+  <div class="container">
+    <div class="content-grid">
+      <div class="content-sidebar reveal">
+        <div class="sidebar-number">02</div>
+        <div class="sidebar-title">The Certificate vs Development Problem</div>
+        <div class="sidebar-accent"></div>
+      </div>
+      <div class="body-text">
+        <p class="reveal">The officer who arrives at a training institute between contracts is there for one of two reasons. The first is genuine: a specific competency gap has been identified and he needs to address it. The second is bureaucratic: a certificate is expiring, a flag state requires revalidation, an audit has flagged a missing endorsement.</p>
+
+        <div class="pull-quote reveal">
+          "The maritime industry has designed its professional training almost entirely around the second reason — and called it development."
+        </div>
+
+        <p class="reveal">The commercial model of professional maritime training is built on certificate issuance. Companies budget for training based on expiry cycles. Officers are sent ashore when something needs renewing, not when something needs developing.</p>
+
+        <p class="reveal">The certificate problem has been solved with extraordinary efficiency. The development problem has barely been started.</p>
+
+        <p class="reveal">Consider what is actually missing: a mechanism for identifying what the officer needs to learn <em>before</em> he arrives, developing it specifically while he is present, and verifying that it transferred back to his vessel after he leaves. None of these steps are formally required by any maritime regulation or standard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRIDGES -->
+<section class="bridges-section" id="bridges">
+  <div class="container">
+    <div class="section-label">The Solutions</div>
+    <h2 class="reveal" style="font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--deep); max-width: 600px; line-height: 1.3;">Three Bridges That Close the Gap</h2>
+    <p class="reveal" style="color: var(--mist); margin-top: 1rem; max-width: 500px; line-height: 1.7;">Not aspirational. Implementable now. With existing resources.</p>
+
+    <div class="bridges-grid reveal">
+      <div class="bridge-card">
+        <div class="bridge-number">01</div>
+        <div class="bridge-icon">🎯</div>
+        <div class="bridge-title">The Pre-Course Competency Conversation</div>
+        <div class="bridge-desc">Not a test. A structured 15-minute conversation before the programme begins. What challenged you operationally? What do you most want to resolve before you return to sea? The answers make the training specific — the officer is no longer attending a generic programme. He is investing five days in his actual development gaps.</div>
+      </div>
+      <div class="bridge-card">
+        <div class="bridge-number">02</div>
+        <div class="bridge-icon">🔁</div>
+        <div class="bridge-title">The Vessel Re-Entry Plan</div>
+        <div class="bridge-desc">On the final day of training, each officer identifies three specific operational behaviours he intends to change when he returns to sea. Written down. Discussed with a peer. The act of articulating intended application dramatically increases transfer. It also gives the officer something concrete to show his Master on joining.</div>
+      </div>
+      <div class="bridge-card">
+        <div class="bridge-number">03</div>
+        <div class="bridge-icon">📡</div>
+        <div class="bridge-title">The Thirty-Day Contact</div>
+        <div class="bridge-desc">One month after the officer returns to sea, a single structured message from the institute: Did the three things you identified actually change? What worked? What didn't? The answers improve the next programme. The officer experiences continuity of development rather than an isolated event. The institute learns whether its training transferred.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTION ACCORDION -->
+<section class="reflection-section" id="reflect">
+  <div class="container">
+    <div class="section-label">Questions Worth Sitting With</div>
+    <h2 class="reveal" style="font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--paper); margin-bottom: 3rem; max-width: 600px; line-height: 1.3;">For Every Officer Who Has Attended a Professional Training Programme</h2>
+
+    <div class="accordion-item reveal">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="accordion-question">What did you know when you left your last vessel that you never told anyone?</span>
+        <span class="accordion-toggle">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">Every experienced officer carries operational intelligence that exists nowhere else — vessel-specific knowledge, workarounds discovered under pressure, lessons from incidents that were never formally reported. When you signed off, that knowledge left with you. It is now locked inside your professional memory. The industry has no mechanism to retrieve it. A professional training programme — where 12 other officers are sitting in the same room — is the only opportunity that knowledge has to become shared intelligence. The question is whether the programme is designed to extract it.</div>
+      </div>
+    </div>
+
+    <div class="accordion-item reveal">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="accordion-question">If your last professional course had assessed what you knew on arrival versus departure — what would the gap have revealed?</span>
+        <span class="accordion-toggle">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">Most professional training programmes assess what participants know at the end — against the course syllabus. None assess what participants knew at the beginning. The result is that experienced officers often spend five days being taught things they already know at an expert level, while their actual gaps — the operational challenges unique to their vessels, routes, and cargo types — go unaddressed. A pre-course competency conversation changes this entirely. It takes fifteen minutes and costs nothing except the willingness to ask the question before teaching begins.</div>
+      </div>
+    </div>
+
+    <div class="accordion-item reveal">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="accordion-question">When did a course genuinely change the way you operate? What made it different?</span>
+        <span class="accordion-toggle">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">Officers who can answer this question consistently point to the same things: a trainer who had actually been at sea recently and knew what the scenarios felt like. A cohort discussion that surfaced an experience they recognised from their own career. A case study built around a real incident, not a sanitised hypothetical. A moment where something they already knew was reframed in a way that made it actionable. None of these are expensive to create. All of them require deliberate design rather than inherited curriculum.</div>
+      </div>
+    </div>
+
+    <div class="accordion-item reveal">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="accordion-question">What would you want the next cohort to know that you learned the hard way?</span>
+        <span class="accordion-toggle">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-content">This is, perhaps, the most important question in professional maritime development. The officer who answers it honestly is performing the highest act of professional generosity available to a seafarer — converting private experience into shared safety. The institute that creates space for this answer, structures it, and carries it into the next programme is not just delivering training. It is building a profession.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing-section">
+  <div class="container">
+    <h2 class="closing-text reveal">
+      The course ends.<br>
+      <span class="closing-accent">The development does not.</span>
+    </h2>
+    <p class="reveal" style="font-size: 1.1rem; line-height: 1.8; color: var(--mist); max-width: 680px; margin-top: 2.5rem;">An institute that trains serving seafarers is not in the business of delivering programmes. It is in the business of developing professionals who return to sea carrying something they did not have before — and who remain connected to a community that continues to develop them between courses.</p>
+
+    <p class="reveal" style="font-size: 1.05rem; line-height: 1.8; color: var(--mist); max-width: 680px; margin-top: 1.5rem;">The officer who attended your programme eighteen months ago has since navigated complex port entries, managed emergencies, made decisions under fatigue and pressure. That officer has new operational intelligence. Your next cohort needs it. The relationship between a professional training institute and its officer community should not end at the gangway.</p>
+
+    <p class="reveal" style="font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--ocean); font-style: italic; margin-top: 2.5rem; line-height: 1.6; max-width: 600px; border-left: 3px solid var(--horizon); padding-left: 1.5rem;">It should follow the officer to sea, receive what he learns there, and bring it back into the classroom for the next group. That is not a training programme. That is a profession being built — one voyage at a time.</p>
+
+    <div class="author-card reveal">
+      <div class="author-avatar">⚓</div>
+      <div>
+        <div class="author-name">Master Mariner (F.G.) | Nautical Faculty</div>
+        <div class="author-title">STCW Curriculum Development · Professional Maritime Training · Legal Analysis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Professional Maritime Development Series</div>
+  <div class="footer-note">In-House Journal · Continuous Professional Education</div>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 6 + 'px';
+    cursor.style.top = e.clientY - 6 + 'px';
+    cursorRing.style.left = e.clientX - 18 + 'px';
+    cursorRing.style.top = e.clientY - 18 + 'px';
+  });
+
+  document.querySelectorAll('button, a, .seat').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2)'; cursorRing.style.transform = 'scale(1.5)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; cursorRing.style.transform = 'scale(1)'; });
+  });
+
+  // PROGRESS BAR
+  window.addEventListener('scroll', () => {
+    const winScroll = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    document.getElementById('progressBar').style.width = (winScroll / height * 100) + '%';
+  });
+
+  // REVEAL ON SCROLL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 
+          entry.target.dataset.delay || 0);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  // STAT COUNTERS
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target);
+        const countEl = el.querySelector('.count');
+        let current = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          countEl.textContent = Math.floor(current);
+        }, 25);
+        statObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-number[data-target]').forEach(el => statObserver.observe(el));
+
+  // HALF-LIFE BAR ANIMATION
+  const hlObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.halflife-fill').forEach((bar, i) => {
+          setTimeout(() => {
+            bar.style.width = bar.dataset.width + '%';
+          }, i * 200);
+        });
+        hlObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  const hlViz = document.getElementById('halfLifeViz');
+  if (hlViz) hlObserver.observe(hlViz);
+
+  // SEATS TOTAL COUNTER
+  const seatsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const totalEl = document.getElementById('totalYears');
+        let current = 0;
+        const target = 167;
+        const timer = setInterval(() => {
+          current += 3;
+          if (current >= target) { current = target; clearInterval(timer); }
+          totalEl.textContent = current + ' years';
+        }, 30);
+        seatsObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  const seatsGrid = document.querySelector('.seats-grid');
+  if (seatsGrid) seatsObserver.observe(seatsGrid);
+
+  // POLL VOTING
+  function vote(pollId, selectedIndex, distribution, insight) {
+    const poll = document.getElementById(pollId);
+    if (poll.classList.contains('poll-voted')) return;
+    poll.classList.add('poll-voted');
+    
+    const options = poll.querySelectorAll('.poll-option');
+    options.forEach((opt, i) => {
+      if (i === selectedIndex) opt.classList.add('selected');
+      opt.classList.add('revealed');
+      const fill = opt.querySelector('.fill-bar');
+      const pct = opt.querySelector('.percentage');
+      setTimeout(() => {
+        fill.style.width = distribution[i] + '%';
+        pct.textContent = distribution[i] + '%';
+      }, 100);
+    });
+
+    const insightEl = document.getElementById(pollId + '-insight');
+    insightEl.textContent = insight;
+    insightEl.style.display = 'block';
+    setTimeout(() => insightEl.classList.add('show'), 50);
+  }
+
+  // ACCORDION
+  function toggleAccordion(header) {
+    const item = header.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.accordion-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
